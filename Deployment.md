@@ -7,7 +7,7 @@ To deploy Anatomy2.0 on a server, do the following steps:
 2. Install MySQL RDBMS or use an existing installation
 3. Clone master or develop branch from https://github.com/rwth-acis/Anatomy2.0
 4. Create a 'models' folder in the root directory of your git directory
-5. Create a database in MySQL and create database tables as described in database.md
+5. Create a database in MySQL and create database tables as described below
 6. Create a learning layers service for Anatomy2.0 as described at https://github.com/learning-layers/openid-connect-button
 7. Configure Anatomy2.0 as described in configuration.md
 
