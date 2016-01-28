@@ -1,3 +1,4 @@
+[TOC]
 
 ## Model Storage
 
@@ -7,6 +8,8 @@ The following directory structure must be followed when uploading models:
 models
   [MODEL UNIQUE ID]
     [MODEL UNIQUE ID].x3d
+    preview
+      [MODEL UNIQUE ID].png
     textures
       texture_1.jpg
       texture_2.jpg
@@ -23,11 +26,60 @@ Example
 models
   1
     1.x3dom
+    preview
+      1.png
     textures
       texture_1.jpg
       texture_2.jpg
   2
     2.x3dom
+    preview
+      2.png
     textures
       texture.jpg
 ```
+
+## Upload
+
+New models are added during upload. The code for uploading is
+
+||||
+|---|---|---|
+| `applications↑`
+|| `rayhunter↑` | program for rendering 3d-models and making snapshots
+|| `auto_preview↑` | script that creates a preview-image from an x3d-model, using `rayhunter↑`
+| `src↑`
+|| `views↑`
+||| `upload.php↑` | upload window, containing either `upload_content.php↑` or |`not_authorized.php↑`, see …
+||| `upload_content.php↑` | `html`-form with inputs
+||| `success.php↑` | shown when upload succeded
+||| `error.php↑` | shown when upload failed
+|| `php↑`
+||| `upload_script.php↑` | script that saves the uploaded model according to above |mentioned structure
+|| `js↑`
+||| `uplaod.js↑` | input validation and progressbar
+|| `css↑`
+||| `upload.css↑`
+
+Nontrivial steps during uploading are:
+
+- input-validation with [parsley](http://parsleyjs.org/)
+- `ajax`-form and progressbar with [jQuery Form](http://jquery.malsup.com/form/)
+- database and filesystem access with `php`
+
+## Database Entry
+
+Modelinformation is stored in the `sql`-table `models` with following attributes per model:
+
+|||
+|---|---|
+| `id`¹ | unique
+| `name` | e.g. "Temple of Cerere"
+| `description` | e.g. "The bones of a foot"
+| `classification` | choice, e.g. "Medicine"
+| `upload_date`¹ | e.g. "2016-01-28 17:05:10"
+| `size`¹ | size in bytes
+| `data_url`¹ | e.g. `models/174/174.x3d↑`
+| `preview_url`¹ | e.g. `models/174/preview/174.png↑`
+| `uploaded_by`¹ | user id
+|| ¹automatically generated
