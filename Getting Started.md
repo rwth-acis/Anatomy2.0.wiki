@@ -1,0 +1,92 @@
+[TOC]
+
+# Setup Anatomy2.0
+
+## General Setup
+
+- Cloning `git` repository <https://github.com/rwth-acis/Anatomy2.0>
+- Setup of `php`-`http` server (e.g. Apache Server)
+- Setup of `MySQL` server
+- Setup of `MySQL` database with this [SQL-script](./Deployment/database.sql)
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Create `/src/config/config.php↑`
+- Create `/src/widgets/gallery.xml↑` and `/src/widgets/showcase.xml↑`
+
+### Local Windows Example
+
+- Installation of [`GitHub Desktop™`](https://desktop.github.com/)
+- Cloning <https://github.com/rwth-acis/Anatomy2.0> with `git`
+- Installation of [`XAMPP™`](https://www.apachefriends.org/index.html)
+- Running `XAMPP™` Control Panel
+- Starting `Apache` and `MySQL`
+- Configuring `phpMyAdmin` (included in `XAMPP™`), [see here](http://www.danielmois.com/article/Manage_remote_databases_from_localhost_with_phpMyAdmin)
+- Creating a `MySQL`-database, the name is not important
+- Creating the needed tables in the database by executing [this SQL-script](./Deployment/database.sql)
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Configuring a virtual host as described [here](#Windows_20Virtualhosts)
+- Copying `/src/config/config_placeholder.php↑` to `/src/config/config.php↑`
+- Editing `/src/config/config.php↑`, see the [link]() for more detail
+- Hosting ROLE-widgets from localhost on <http://role-sandbox.eu/> is not trivial and thus not used
+
+### Local Ubuntu Example
+
+- `sudo apt-get install git`
+- `git clone https://github.com/rwth-acis/Anatomy2.0`
+- `sudo apt-get install php5 php5-mysql`
+- `sudo apt-get install mysql-server`, setting the root-password during installation
+Note: To avoid launching the `MySQL`-server on system startup, comment out `start on…` in `/etc/init/mysql.conf↑`
+
+- Opening Terminal in cloned folder → executing script `./start_anatomy2.0.sh↑`
+- `sudo apt-get install emma`, a `MySQL`-client
+- Creating new database with `emma™`
+- Creating the needed tables in the database by executing [this SQL-script](./Deployment/database.sql)
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Copying `/src/config/config_placeholder.php↑` to `/src/config/config.php↑`
+- Editing `/src/config/config.php↑`, see the [link]() for more detail
+- Hosting ROLE-widgets from localhost on <http://role-sandbox.eu/> is not trivial and thus not used
+
+## Purpose of admins
+
+The Anatomy 2.0 system decides between two kinds of users. Users are lecturers or students. The two roles differ only in certain rights, that are granted only to lecturers.
+
+Lecturers can do the following things, that cannot be done by students:
+
+1. Create courses and update / delete their own courses.
+2. Upload models into the gallery
+3. Enter the "lecturers mode" in course rooms. It is supposed to be used when holding lectures or presentations. It disables other users in the course room from navigating the model.
+
+By default every user has a student account. Users can upgrade their account to a lecturer account by themselves. Admins will get notified via mail when a user upgrades his/her account.
+
+
+## Windows Virtualhosts
+
+See also `http`://www.`php`.de/tutorials/42725-virtual-hosts-vhosts-einrichten-unter-windows.html
+
+Note: `$XAMPP_ROOT` is the directory you installed XAMPP into. You have to replace `$XAMPP_ROOT` by the actual directory name.
+
+1. Open `$XAMPP_ROOT/apache/conf/`http`d.conf`
+2. Make sure `Include conf/extra/`http`d-vhosts.conf` is not commented out
+3. Open `$XAMPP_ROOT/apache/conf/extra/`http`d-vhosts.conf`
+4. Insert the following code (Note, that you can replace `ServerName anatomy` by another name). Instead of `C:/Homepage` put the absolute path to your local Anatomy2.0 git repository.
+
+```
+<Directory C:/Homepage>
+ Require all granted
+</Directory>
+
+<VirtualHost *:80>
+ DocumentRoot $XAMPP_ROOT/htdocs
+ ServerName localhost
+</VirtualHost>
+
+<VirtualHost *:80>
+ DocumentRoot c:/Homepage
+ ServerName anatomy
+</VirtualHost>
+```
+
+5. Uncomment `NameVirtualHost *:80`
+6. Open `C:\WINDOWS\system32\drivers\etc\hosts` in a text editor
+7. Add `127.0.0.1   3dmodels.local` after `127.0.0.1   localhost` (make sure lines are not commented out)
+ (You may not be allowed to save the file to this directory. You may then just save anywhere else and copy the file back with administrator rights)
+ (You have to restart Apache for changes in config files to take effect)
