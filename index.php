@@ -1,5 +1,5 @@
 <?php
-$page = substr($_SERVER["REQUEST_URI"], strlen("/wiki_rendering/"));
+$page = substr($_SERVER["REQUEST_URI"], strlen("/"));
 if($page == "") {
   header('Location: ./Home');
   die();
@@ -9,8 +9,8 @@ if($page == "") {
 <meta charset="utf-8">
 
 <?php
-  $URL_BASE = '.';
-  $FILE_BASE = '.'
+  $URL_BASE = './wiki_rendering';
+  $FILE_BASE = './wiki_rendering';
 ?>
 
 <?php

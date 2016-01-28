@@ -8,7 +8,7 @@
 - Setup of `php`-`http` server (e.g. Apache Server)
 - Setup of `MySQL` server
 - Setup of `MySQL` database with this [SQL-script](./Deployment/database.sql)
-- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button#step-1-register-page-as-openid-connect-client)
 - Create `/src/config/config.php↑`
 - Create `/src/widgets/gallery.xml↑` and `/src/widgets/showcase.xml↑`
 
@@ -22,7 +22,7 @@
 - Configuring `phpMyAdmin` (included in `XAMPP™`), [see here](http://www.danielmois.com/article/Manage_remote_databases_from_localhost_with_phpMyAdmin)
 - Creating a `MySQL`-database, the name is not important
 - Creating the needed tables in the database by executing [this SQL-script](./Deployment/database.sql)
-- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button#step-1-register-page-as-openid-connect-client)
 - Configuring a virtual host as described [here](#Windows_20Virtualhosts)
 - Copying `/src/config/config_placeholder.php↑` to `/src/config/config.php↑`
 - Editing `/src/config/config.php↑`, see the [link]() for more detail
@@ -30,17 +30,21 @@
 
 ### Local Ubuntu Example
 
-- `sudo apt-get install git`
-- `git clone https://github.com/rwth-acis/Anatomy2.0`
-- `sudo apt-get install php5 php5-mysql`
-- `sudo apt-get install mysql-server`, setting the root-password during installation
+- `sudo apt-get install git` (22MB)
+- `git clone https://github.com/rwth-acis/Anatomy2.0` (< 50MB)
+- `sudo apt-get install php5 php5-mysql` (30MB)
+- `sudo apt-get install mysql-server` (95MB), setting the root-password during installation
 Note: To avoid launching the `MySQL`-server on system startup, comment out `start on…` in `/etc/init/mysql.conf↑`
 
-- Opening Terminal in cloned folder → executing script `./start_anatomy2.0.sh↑`
-- `sudo apt-get install emma`, a `MySQL`-client
-- Creating new database with `emma™`
-- Creating the needed tables in the database by executing [this SQL-script](./Deployment/database.sql)
-- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button)
+- Opening Terminal in cloned folder → executing script `./start_anatomy2.0.sh↑`, will start local `php`-server and `mysql`-server
+
+Note: Personally I prefer `sudo apt-get install nautilus-open-terminal` (<1MB) → `nautilus -q && nautilus &` (restart `nautilus`) → rightclick in folder → `⌨e` (Open in Terminal)
+
+- `sudo apt-get install emma` (1MB), a graphical `MySQL`-client
+- Connecting to local database with `emma™` by modifying `localhost` connection and setting the previously chosen database-password
+- Creating new database, name is not important
+- Creating the needed tables in the database by executing [this SQL-script](./Deployment/database.sql) in the query-tab
+- Registration of a "Learning Layers" OpenID client as described [here](https://github.com/learning-layers/openid-connect-button#step-1-register-page-as-openid-connect-client)
 - Copying `/src/config/config_placeholder.php↑` to `/src/config/config.php↑`
 - Editing `/src/config/config.php↑`, see the [link]() for more detail
 - Hosting ROLE-widgets from localhost on <http://role-sandbox.eu/> is not trivial and thus not used

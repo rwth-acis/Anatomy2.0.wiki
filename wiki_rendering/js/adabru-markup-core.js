@@ -66,7 +66,7 @@ adabruMarkup.printHTML = function (document_ast) {
         return printChildren(ast)
       case 'codeimport': return '<pre import="true"><code class="' + ast.language + '">' + printChildren(ast, ' ') + '</code></pre>'
       case 'codeimport_Option': return printChildren(ast)
-			case 'codeinline': return '<pre><code class="' + ast.language + '">' + printChildren(ast).replace(/</g, '&lt;') + '</code></pre>'
+			case 'codeinline': return '<pre><code class="' + ast.language + '">' + printChildren(ast) + '</code></pre>'
 			case 'codelanguage': return printChildren(ast)
 			case 'linknote': return ''
       case 'list_Ordered': return '<ol>' + printChildren(ast, '\n') + '</ol>'
@@ -97,9 +97,9 @@ adabruMarkup.printHTML = function (document_ast) {
       case 'apielement': return '<span class="apielement">' + printChildren(ast) + '</span>'
       case 'brand': return '<span class="brand">' + printChildren(ast) + '</span>'
       case 'path': return '<span class="path">' + printChildren(ast) + '</span>'
-      case 'code': return '<code>' + printChildren(ast).replace(/</g, '&lt;') + '</code>'
+      case 'code': return '<code>' + printChildren(ast) + '</code>'
       case 'iframe': return '<iframe src="' + printChildren(ast) + '"></iframe>'
-			case undefined: return ast
+			case undefined: return (ast == '<') ? '&lt;' : ast
 			default: return ast.type
 		}
 	}
