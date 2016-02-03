@@ -20,20 +20,38 @@ var start = (new Date()).getTime()
 	return printed
 }
 
-adabruMarkup.parseDocument = function (document) {
-	// Parse our input (multi-pass)
-	var ast = adabruMarkup.parser.parse(document)
-	return ast
+adabruMarkup.parseDocument = function (document, startNT) {
+	// Parse the input (multi-pass)
+  var parser = adabruMarkup.parser
+  if(startNT == null) { startNT = 'document' }
+  if(typeof window != 'undefined')  window.parser = parser
+
+  var _parseDocument = function (startNT, document) {
+    parser.start = parser.automata.findIndex( a => a.type==startNT)
+    var ast = parser.parse(document)
+
+    adabruMarkup.visit(ast,
+      a => a.children != null && a.children.find(n => n.type=='nextpass') != null,
+      a => {
+        var toparse = a.children.reduce((ball,x) => ball+x.children[0], '')
+        a.children = _parseDocument( a.type+'_Nextpass', toparse ).children
+      }
+    )
+
+    return ast
+  }
+
+  return _parseDocument(startNT, document)
+}
+
+adabruMarkup.visit = function (ast, filter, action) {
+  if (filter(ast)) { action(ast) }
+  if (ast.children) { ast.children.forEach(child => {adabruMarkup.visit(child, filter, action)}) }
 }
 
 adabruMarkup.printHTML = function (document_ast) {
 	// Print to HTML, see http://waxeye.org/manual.html#_calculator_in_javascript or https://github.com/jgm/peg-markdown/blob/master/markdown_output.c
 	var sOut = ''
-
-	var visit = function (ast, filter, action) {
-		if (filter(ast)) { action(ast) }
-		if (ast.children) { ast.children.map(function(child) {visit(child, filter, action)}) }
-	}
 
 	var printChildren = function(ast, sep) { if (! sep) {sep=''} return ast.children.map(function(x){return printHTML(x)}).join(sep) }
 	var printChild = function(ast, type, remove) {
@@ -54,7 +72,7 @@ adabruMarkup.printHTML = function (document_ast) {
 
 			case 'slides': return '<div class="slidewrap" id="' + printChild(ast, 'slides_Id', true) + '"><div>' + printChildren(ast, '\n') + '</div></div>'
       case 'slides_Id': return printChildren(ast)
-			case 'slides_Multislide': return '<section>' + printChildren(ast, '\n') + '</section>'
+			case 'slides_Multislide': return '<section class="multislide">' + printChildren(ast, '\n') + '</section>'
 			case 'slides_Item': return '<section>' + printChildren(ast, '\n') + '</section>'
 
 			case 'header_L1': return '<h1>' + printChildren(ast) + '</h1>'
@@ -69,17 +87,32 @@ adabruMarkup.printHTML = function (document_ast) {
 			case 'codeinline': return '<pre><code class="' + ast.language + '">' + printChildren(ast) + '</code></pre>'
 			case 'codelanguage': return printChildren(ast)
 			case 'linknote': return ''
+
+      case 'filetree': return '<div class="filetree" data-basepath="' + printChild(ast,'filetree_Basepath') + '">' + printChild(ast,'filetree_Root') + '</div>'
+      case 'filetree_Basepath': return printChildren(ast)
+      case 'filetree_Root': return '<ul>' + printChildren(ast, '\n') + '</ul>'
+      case 'filetree_Item': return '<li><div>' + printChild(ast,'filetree_Item_File') + printChild(ast,'filetree_Item_Description') + '</div>' + printChild(ast,'filetree_Item_Children') + '</li>'
+      case 'filetree_Item_File': return '<a class="filename"><span>' + printChildren(ast) + '</span></a>'
+      case 'filetree_Item_Description': return '<span class="filedescription">' + printChildren(ast) + '</span>'
+      case 'filetree_Item_Children': return '<ul>' + printChildren(ast, '\n') + '</ul>'
+
       case 'list_Ordered': return '<ol>' + printChildren(ast, '\n') + '</ol>'
 			case 'list_Unordered': return '<ul>' + printChildren(ast, '\n') + '</ul>'
 			case 'list_Item': return '<li>' + printChildren(ast) + '</li>'
-			case 'paragraph': return '<p>' + printChildren(ast) + '</p>'
-			case 'newline': return '<br/>'
+      case 'list_Item_Paragraph': return '<p>' + printChildren(ast) + '</p>'
+
       case 'table': return '<table>' + printChildren(ast) + '</table>'
       case 'table_Header': return '<tr>' + printChildren(ast) + '</tr>'
       case 'table_Header_Item': return '<th>' + printChildren(ast) + '</th>'
       case 'table_Body': return printChildren(ast)
       case 'table_Body_Row': return '<tr>' + printChildren(ast) + '</tr>'
       case 'table_Body_Row_Item': return '<td>' + printChildren(ast) + '</td>'
+
+      case 'info': return '<div class="info">' + printChildren(ast) + '</div>'
+      case 'warning': return '<div class="warning">' + printChildren(ast) + '</div>'
+
+      case 'paragraph': return '<p>' + printChildren(ast) + '</p>'
+      case 'newline': return '<br/>'
 
       // span
       case 'hover': return '<span class="hover_span"><img src="' + printChild(ast, 'link_Url', true) + '"/><span>' + printChildren(ast) + '</span></span>'
@@ -95,6 +128,8 @@ adabruMarkup.printHTML = function (document_ast) {
 			case 'image_Url': return printChildren(ast)
 			case 'image_Alt': return printChildren(ast)
       case 'apielement': return '<span class="apielement">' + printChildren(ast) + '</span>'
+      case 'keystroke': return '<span class="keystroke">' + printChildren(ast) + '</span>'
+      case 'key': return '<kbd>' + printChildren(ast) + '</kbd>'
       case 'brand': return '<span class="brand">' + printChildren(ast) + '</span>'
       case 'path': return '<span class="path">' + printChildren(ast) + '</span>'
       case 'code': return '<code>' + printChildren(ast) + '</code>'
@@ -109,7 +144,7 @@ adabruMarkup.printHTML = function (document_ast) {
 
 	// storing the link-references
 	store.link_reference = {}
-	visit(document_ast
+	adabruMarkup.visit(document_ast
 		,ast => ast.type == 'linknote'
 		,ast => { store.link_reference[printChild(ast, 'link_Text')] = printChild(ast, 'link_Url') }
 	)
@@ -146,6 +181,10 @@ adabruMarkup.printHTML = function (document_ast) {
 
     $('pre').each(function() {
       taskmanager.addTask( adabruMarkup.setupCode, this )
+    })
+
+    $('div.filetree').each(function() {
+      taskmanager.addTask( adabruMarkup.setupFiletree, this )
     })
 
     // global scrolling

@@ -15,7 +15,7 @@ if($page == "") {
 
 <?php
   // include $_SERVER['DOCUMENT_ROOT'].'/defines.php';
-  include $FILE_BASE.'/html/includes.html';
+  include $FILE_BASE.'/includes.html';
 ?>
 
 <body>

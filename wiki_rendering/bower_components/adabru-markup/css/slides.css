@@ -24,6 +24,9 @@
   overflow: auto;
   box-sizing: border-box;
 }
+.slideplane .multislide {
+  overflow: visible;
+}
 
 .slideplane p {
   padding: 0px;

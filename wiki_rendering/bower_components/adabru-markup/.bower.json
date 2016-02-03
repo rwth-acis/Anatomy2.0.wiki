@@ -1,0 +1,32 @@
+{
+  "name": "adabru-markup",
+  "homepage": "https://github.com/adabru/adabru-markup",
+  "authors": [
+    "adabru <b.brunnmeier@gmx.de>"
+  ],
+  "description": "markup language, parser, frontend",
+  "main": "",
+  "moduleType": [],
+  "keywords": [
+    "markup",
+    "parser"
+  ],
+  "license": "Unlicense",
+  "ignore": [
+    "**/.*",
+    "dev",
+    "grammar/waxeye"
+  ],
+  "dependencies": {
+    "waxeye": "git://github.com/orlandohill/waxeye#^0.8.1"
+  },
+  "_release": "bf8cd3eef6",
+  "_resolution": {
+    "type": "branch",
+    "branch": "master",
+    "commit": "bf8cd3eef6e7d393cc6df0f7df7bab5ab9b7869f"
+  },
+  "_source": "git://github.com/adabru/adabru-markup.git",
+  "_target": "*",
+  "_originalSource": "git://github.com/adabru/adabru-markup"
+}

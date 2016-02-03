@@ -9,6 +9,6 @@
     "commit": "68a34e9b9b9b1278331f506a797e03be752fa60f"
   },
   "_source": "git://github.com/orlandohill/waxeye.git",
-  "_target": "~0.8.1",
-  "_originalSource": "orlandohill/waxeye"
+  "_target": "^0.8.1",
+  "_originalSource": "git://github.com/orlandohill/waxeye"
 }

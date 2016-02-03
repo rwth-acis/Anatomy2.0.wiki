@@ -10,20 +10,21 @@ adabruMarkup.setupCode = function(codepre) {
     var ta = $('<textarea>').html(code.html())
     $(this).append(ta)
 
-    code.prepend(
-      $('<div>').html('Auswählen oder Klicken zum Kopieren&#10;').addClass('copy-info')
-    )
-
     $(this).mouseup( function(event) {
       var selection = window.getSelection().toString()
+      var length = 'x'
       if (selection == "") {
         ta.select()
+        length = ta.html().length
+      } else {
+        length = selection.length
       }
       document.execCommand('copy')
       adabruMarkup.setupCode.copyconfirmation
         .stop(true)
         .css('left', event.pageX)
         .css('top', event.pageY)
+        .html(length + ' Zeichen kopiert!')
         .fadeIn(0)
         .fadeOut(1000)
     })

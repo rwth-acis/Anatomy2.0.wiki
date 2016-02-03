@@ -4,17 +4,15 @@
 
 The following directory structure must be followed when uploading models:
 
-```
-models
-  [MODEL UNIQUE ID]
-    [MODEL UNIQUE ID].x3d
-    preview
-      [MODEL UNIQUE ID].png
-    textures
-      texture_1.jpg
-      texture_2.jpg
-      ...
-```
+/
+- models
+  - MODEL UNIQUE ID]
+    - [MODEL UNIQUE ID].x3d
+    - preview
+      - [MODEL UNIQUE ID].png
+    - textures
+      - texture_1.jpg
+      - texture_2.jpg
 
 `[MODEL UNIQUE ID]` is the ID given to the model by the database-server.
 
@@ -22,44 +20,42 @@ Textures can keep their names, however they must be stored in the `textures` fol
 
 Example
 
-```
-models
-  1
-    1.x3dom
-    preview
-      1.png
-    textures
-      texture_1.jpg
-      texture_2.jpg
-  2
-    2.x3dom
-    preview
-      2.png
-    textures
-      texture.jpg
-```
+/
+- models
+  - 1
+    - 1.x3dom
+    - preview
+      - 1.png
+    - textures
+      - texture_1.jpg
+      - texture_2.jpg
+  - 2
+    - 2.x3dom
+    - preview
+      - 2.png
+    - textures
+      - texture.jpg
 
 ## Upload
 
 New models are added during upload. The code for uploading is
 
-||||
-|---|---|---|
-| `applications↑`
-|| `rayhunter↑` | program for rendering 3d-models and making snapshots
-|| `auto_preview↑` | script that creates a preview-image from an x3d-model, using `rayhunter↑`
-| `src↑`
-|| `views↑`
-||| `upload.php↑` | upload window, containing either `upload_content.php↑` or |`not_authorized.php↑`, see …
-||| `upload_content.php↑` | `html`-form with inputs
-||| `success.php↑` | shown when upload succeded
-||| `error.php↑` | shown when upload failed
-|| `php↑`
-||| `upload_script.php↑` | script that saves the uploaded model according to above |mentioned structure
-|| `js↑`
-||| `uplaod.js↑` | input validation and progressbar
-|| `css↑`
-||| `upload.css↑`
+/ https://github.com/rwth-acis/Anatomy2.0/blob/f696d/
+- applications
+  - rayhunter | program for rendering 3d-models and making snapshots
+  - auto_preview | script that creates a preview-image from an x3d-model, using `rayhunter↑`
+- src
+  - views
+    - upload.php | upload window, containing either `upload_content.php↑` or `not_authorized.php↑`, see …
+    - upload_content.php | `html`-form with inputs
+    - success.php | shown when upload succeded
+    - error.php | shown when upload failed
+  - php
+    - upload_script.php | script that saves the uploaded model according to above |mentioned structure
+  - js
+    - uplaod.js | input validation and progressbar
+  - css
+    - upload.css
 
 Nontrivial steps during uploading are:
 
