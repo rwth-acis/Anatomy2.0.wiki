@@ -4,29 +4,45 @@
 / https://github.com/rwth-acis/Anatomy2.0/blob/f696d/
 - .git* | all `git`-related files
 - applications | external programs
-  - rayhunter | [Model Storage](./Model Storage#Upload)
-  - auto_preview | [Model Storage](./Model Storage)
+  - rayhunter | [Model Collection](./Model Collection#Upload)
+  - auto_preview | [Model Collection](./Model Collection)
 - .bowerrc | sets `bower`-directory to `src/external↑`
 - bower.json | stores information about dependencies installed with `bower`
 - index.html | redirects to `src/views/welcome.php↑`
 - LICENSE | Apache License v2
 - README.md | project description as seen on `github`
 - start_anatomy2.0.sh | Linux script to start `php`-server and `mysql`-server
-- models | [Model Storage](./Model Storage)
+- models | [Model Collection](./Model Collection)
   - .gitkeep | file to keep empty folder `models↑` in the `git`-repository
 - src | website code
   - config | server-unique configuration
     - config_placeholder.php | template for `config.php↑`, see [Getting Started](./Getting Started)
   - external | external dependencies, installed via `bower`
+    - bootstrap | [↖](http://getbootstrap.com/) responsive design and global style
+    - bootstrap-switch | [↖](http://www.bootstrap-switch.org/) turns checkboxes to switches
+    - jasny-bootstrap | [↖](http://www.jasny.net/bootstrap/) offers table with linkable table-rows used for course-list
+    - jquery | [↖](http://jquery.com/) dom-manipulation
+    - jquery-form | [↖](http://jquery.malsup.com/form/) `ajax`-upload form for model-upload
+    - jsrsasign | [↖](https://kjur.github.io/jsrsasign/) cryptography for connecting with OpenID services
+    - knockoutjs | [↖](http://knockoutjs.com/) simplifies [Model-View-Viewmodel](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) implementation
+    - parsleyjs | [↖](http://parsleyjs.org/) input-validation for upload-form
+    - seiyria-boostrap-slider | [↖](http://seiyria.com/bootstrap-slider/) slider (e.g. to control skin-transparency)
+    - uri.js | [↖](http://medialize.github.io/URI.js/) parse and modify url-query-paramters
+    - x3dom | [↖](http://www.x3dom.org/) declarative 3d-object `WebGL`-rendering
+    - y* | [↖](http://y-js.org/) browser synchronisation developed at i5
+
+/ https://github.com/rwth-acis/Anatomy2.0/blob/f696d/
+- src
   - css | stylesheets for the webpages
-    - editcourse.css | stylesheet included in `/src/views/editcourse.php↑`
-    - upload.css | [Model Storage](./Model Storage)
+    - editcourse.css | [Courses](./Courses)
+    - overview.css | [Model Collection](./Model Collection)
+    - upload.css | [Model Collection](./Model Collection)
     - showcase.css | [Showcase](./Showcase)
-    - ... | ...
     - style.css | global stylesheet
   - images | global images
   - js | `javascript` sources
-    - upload.js | [Model Storage](./Model Storage)
+    - upload.js | [Model Collection](./Model Collection)
+    - overview-widget.js | [Model Collection](./Model Collection#Gallery)
     - showcase-base.js | [Showcase](./Showcase)
     - showcase-annotations.js | [Showcase](./Showcase)
     - showcase-annotations-connector.js | [Showcase](./Showcase)
@@ -36,18 +52,73 @@
     - showcase-sync.js | [Showcase](./Showcase)
     - showcase-toolbar.js | [Showcase](./Showcase)
     - x3d-extensions.js | [Showcase](./Showcase)
+    - confirm_registration.js | [Authentication and Authorization](./Authentication and Authorization)
+    - oidc-button.js | [Authentication and Authorization](./Authentication and Authorization)
+    - personality.js | [Authentication and Authorization](./Authentication and Authorization)
+    - upgrade-account.js | [Authentication and Authorization](./Authentication and Authorization)
+    - addcourse.js | [Courses](./Courses)
+    - course-delete.js | [Courses](./Courses)
+    - course-list.js | [Courses](./Courses)
+    - course.js | [Courses](./Courses)
+    - editcourse.js | [Courses](./Courses)
+    - search.js | [Courses](./Courses)
+    - tools.js | things related to `role`-spaces
+
+/ https://github.com/rwth-acis/Anatomy2.0/blob/f696d/
+- src
   - php | `php` logic sources
-    - upload_script.php | [Model Storage](./Model Storage)
+    - upload_script.php | [Model Collection](./Model Collection)
+    - access_control.php | [Authentication and Authorization](./Authentication and Authorization)
+    - authentication.php | [Authentication and Authorization](./Authentication and Authorization)
+    - confirm_registration.php | [Authentication and Authorization](./Authentication and Authorization)
+    - create_user_session.php | [Authentication and Authorization](./Authentication and Authorization)
+    - login_redirect.php | [Authentication and Authorization](./Authentication and Authorization)
+    - logout.php | [Authentication and Authorization](./Authentication and Authorization)
+    - register_as_tutor.php | [Authentication and Authorization](./Authentication and Authorization)
+    - register_redirect_url.php | [Authentication and Authorization](./Authentication and Authorization)
+    - user_management.php | [Authentication and Authorization](./Authentication and Authorization)
+    - addmodels.php | [Courses](./Courses)
+    - delete_course.php | [Courses](./Courses)
+    - deletemodel.php | [Courses](./Courses)
+    - edit_script_course.php | [Courses](./Courses)
+    - getcoursemodels.php | [Courses](./Courses)
+    - getmodels.php | [Courses](./Courses)
+    - upload_script_course.php | [Courses](./Courses)
+    - tools.php | [Model Collection](./Model Collection)
+    - db_connect.php | connection to database
+
+/ https://github.com/rwth-acis/Anatomy2.0/blob/f696d/
+- src
   - views | `php` graphical sources
-    - upload.php | [Model Storage](./Model Storage)
-    - upload_content.php | [Model Storage](./Model Storage)
-    - success.php | [Model Storage](./Model Storage)
-    - error.php | [Model Storage](./Model Storage)
+    - upload.php | [Model Collection](./Model Collection)
+    - upload_content.php | [Model Collection](./Model Collection)
+    - success.php | [Model Collection](./Model Collection)
+    - error.php | [Model Collection](./Model Collection)
+    - overview.php | [Model Collection](./Model Collection#Gallery)
+    - gallery.php | [Model Collection](./Model Collection#Gallery)
     - showcase.php | [Showcase](./Showcase)
     - model_viewer.php | [Showcase](./Showcase)
     - x3d_element.php | [Showcase](./Showcase)
     - toolbar.php | [Showcase](./Showcase)
+    - login_callback.php | [Authentication and Authorization](./Authentication and Authorization)
+    - not_authorized.php | [Authentication and Authorization](./Authentication and Authorization)
+    - addcourse_content.php | [Courses](./Courses)
+    - addcourse.php | [Courses](./Courses)
+    - course_delete.php | [Courses](./Courses)
+    - course_list.php | [Courses](./Courses)
+    - course.php | [Courses](./Courses)
+    - editcourse_content.php | [Courses](./Courses)
+    - editcourse.php | [Courses](./Courses)
+    - search.php | [Courses](./Courses)
+    - subjects.php | [Courses](./Courses)
+    - role.php | [Courses](./Courses)
+    - footer.php | global footer
+    - help.php | general information and instructions on how to use Anatomy2.0
+    - menu.php | global menu
+    - welcome.php | start page
   - swf/x3dom.swf | fallback for browsers that don't support WebGL
   - widgets | ROLE-widgets used in <http://role-sandbox.eu/>
     - gallery_placeholder.xml | template for `gallery.xml↑` widget
     - showcase_placeholder | template for `showcase.xml↑` widget
+    - gallery.xml | [Model Collection](./Model Collection#Gallery)
+    - gallery_placeholder.xml | [Model Collection](./Model Collection#Gallery)

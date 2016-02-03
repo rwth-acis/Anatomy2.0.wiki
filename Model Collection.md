@@ -51,17 +51,15 @@ New models are added during upload. The code for uploading is
     - success.php | shown when upload succeded
     - error.php | shown when upload failed
   - php
-    - upload_script.php | script that saves the uploaded model according to above |mentioned structure
+    - upload_script.php | script that saves the uploaded model according to above mentioned structure and in the database
+  - external
+    - jquery-form | [↖](http://jquery.malsup.com/form/) `ajax`-upload form including progressbar
+    - parsleyjs | [↖](http://parsleyjs.org/) input-validation  
   - js
     - uplaod.js | input validation and progressbar
   - css
     - upload.css
 
-Nontrivial steps during uploading are:
-
-- input-validation with [parsley](http://parsleyjs.org/)
-- `ajax`-form and progressbar with [jQuery Form](http://jquery.malsup.com/form/)
-- database and filesystem access with `php`
 
 ## Database Entry
 
@@ -79,3 +77,17 @@ Modelinformation is stored in the `sql`-table `models` with following attributes
 | `preview_url`¹ | e.g. `models/174/preview/174.png↑`
 | `uploaded_by`¹ | user id
 || ¹automatically generated
+
+## Gallery
+
+/ https://github.com/rwth-acis/Anatomy2.0/blob/f696d/src
+- views
+  - overview.php | shows all available models with thumbnails
+  - gallery.php | same as `overview.php↑`, only in `role`
+- php
+  - tools.php | script for creating the thumbnail-list
+- js
+  - overview-widget.js | propagation of selection to `showcase.xml↑`-widget in `role`
+- widgets
+  - gallery.xml | `role`-wrapper for `overview.php↑`
+  - gallery_placeholder.xml | template for `gallery.xml↑`

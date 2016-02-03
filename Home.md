@@ -6,6 +6,10 @@ Welcome to the Anatomy2.0 wiki!
 
 [Repository Structure](./Repository Structure)
 
-[Model Storage](./Model Storage)
+[Model Collection](./Model Collection)
 
 [3D Viewer](./Showcase)
+
+[Authentication and Authorization](./Authentication, Authorization)
+
+[Courses](./Courses)
