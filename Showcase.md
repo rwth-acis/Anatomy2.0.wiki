@@ -92,6 +92,8 @@ The textures for that model are defined in the `x3d`-file and autoloaded by `x3d
 
 The `onload`-function is overwrtten directly in the `<inline>`-tag because it seems not to support `addEventListener`. The function `showcaseo.onModelLoaded` notifies all observers previously added with `showcase.addEventListener('load', someCallbackFunction)`.
 
+The `<inline>`-tag's onclick-functionality is not supported by `jQuery`, so that its `addEventListener` must be used.
+
 Implementation of some functionality for changing the 3d-camera-position (*viewport*) is in `x3d-extensions.js↑`. Implementation of observing changes is the viewport are in `showcase-sync.js↑`. Implementation of fading an object via transparency and showing an untextured object is in `showcase-specials.js↑`.
 
 ## Synchronisation
